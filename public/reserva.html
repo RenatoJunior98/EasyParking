@@ -1,0 +1,49 @@
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Easy Parking</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- add icon link -->
+  <link rel="icon" href="images/easyParkingLogosquare.png" type="image/x-icon">
+  <link rel="stylesheet" href="/stylesheets/reserva.css">
+  
+  <script src="/javascripts/reserva.js"></script>
+  <script src="/javascripts/login.js"></script>
+  <script src="https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js"></script>
+  <script src="/javascripts/common.js"></script>
+</head>
+
+<body class="grid-container">
+  <header class="grid-header">
+    <section class="header">
+      <section class="image">
+        <a href="/index.html">
+          <img src="/images/easyParkingLogo.png" id="eplogo" alt="Easy Parking Logo"></a>
+      </section>
+      <section class="header-right">
+        <a class="active" href="/reserva.html">Reservas</a>
+      </section>
+    </section>
+  </header>
+
+
+  <main class="grid-main">
+    <section class="containerAtivos">
+      <h1 class="titulo">Reservas Em Espera ou Ativas</h1>
+      <section class="background">
+      <section id="listaReservas-ativas"></section>
+    </section>
+    </section>
+    <section class="containerHistorico">
+      <h1 class="titulo">Histórico de reservas</h1>
+      <section class="background">
+      <section id="listaReservas-historico"></section>
+    </section>
+    </section>
+  </main>
+
+</body>
+
+</html>

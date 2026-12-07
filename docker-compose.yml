@@ -1,0 +1,44 @@
+# Local demo: `docker compose up --build`, then open http://localhost:4000
+# Reads secrets from .env (copy .env.example first).
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-easyparking}
+      MYSQL_USER: ${DB_USER:-easyparking}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      TZ: Europe/Lisbon
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro # runs 01-schema.sql then 02-seed.sql on first start
+      - db-data:/var/lib/mysql
+    healthcheck:
+      # TCP (127.0.0.1), not the socket: the temporary server MySQL runs while executing the
+      # init scripts has networking off, so this only passes once the real server is up.
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # NODE_ENV=development locally because the session cookie is HTTPS-only in production.
+      NODE_ENV: development
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: ${DB_USER:-easyparking}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-easyparking}
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET in .env}
+      GATE_API_KEY: ${GATE_API_KEY:-}
+      GRAPHHOPPER_KEY: ${GRAPHHOPPER_KEY:-}
+      TZ: Europe/Lisbon
+    ports:
+      - "4000:4000"
+
+volumes:
+  db-data:

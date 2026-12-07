@@ -1,0 +1,51 @@
+<html>
+
+<head>
+    <title>Easy Parking</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no" />
+    <!-- add icon link -->
+    <link rel="icon" href="images/easyParkingLogosquare.png" type="image/x-icon">
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="/stylesheets/login.css">
+    <script src="/javascripts/login.js"></script>
+    <script src="https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js"></script>
+  <script src="/javascripts/common.js"></script>
+</head>
+
+<body class="grid-container">
+    <header class="grid-header">
+        <section class="header">
+            <section class="header-right">
+                <a href="/index.html">Voltar</a>
+            </section>
+        </section>
+    </header>
+    <main>
+        <section class="container" id="container">
+            <section class="form-container sign-in-container">
+                <form action="#">
+                    <h1 id= "IS" >Iniciar Sessão</h1>
+                    <input type="text" placeholder="Username" id = "username">
+                    <input type="password" placeholder="Password" id = "pass">
+                    <input type="button" value="Entrar" class="buttonLogin" onclick="checkLogin()">
+                </form>
+            </section>
+            <section class="overlay-container">
+                <section class="overlay">
+                    <section class="overlay-panel overlay-right">
+                        <form class="formularioRegistar" action="#">
+                            <h1>Criar Conta</h1>
+                            <input type="text" placeholder="Nome" id = "nome">
+                            <input type="text" placeholder="username" id = "newUsername">
+                            <input type="password" placeholder="Password" id = "newPass">
+                            <input type="button" value="Registar" class="buttonRegistar" onclick="addUser()">
+                    </section>
+                </section>
+            </section>
+        </section>
+    </main>
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <title>Easy Parking</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- add icon link -->
+  <link rel="icon" href="images/easyParkingLogosquare.png" type="image/x-icon">
+  <link rel="stylesheet" href="/stylesheets/infoParque.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
+    integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
+    crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
+    integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
+    crossorigin="">
+    </script>
+
+  <!-- Load Esri Leaflet from CDN -->
+  <script src="https://unpkg.com/esri-leaflet@2.1.4/dist/esri-leaflet.js"
+    integrity="sha512-m+BZ3OSlzGdYLqUBZt3u6eA0sH+Txdmq7cqA1u8/B2aTXviGMMLOfrKyiIW7181jbzZAY0u+3jWoiL61iLcTKQ=="
+    crossorigin=""></script>
+
+  <!-- Load Esri Leaflet Geocoder from CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/esri-leaflet-geocoder@2.2.9/dist/esri-leaflet-geocoder.css"
+    integrity="sha512-v5YmWLm8KqAAmg5808pETiccEohtt8rPVMGQ1jA6jqkWVydV5Cuz3nJ9fQ7ittSxvuqsvI9RSGfVoKPaAJZ/AQ=="
+    crossorigin="">
+  <script src="https://unpkg.com/esri-leaflet-geocoder@2.2.9/dist/esri-leaflet-geocoder.js"
+    integrity="sha512-QXchymy6PyEfYFQeOUuoz5pH5q9ng0eewZN8Sv0wvxq3ZhujTGF4eS/ySpnl6YfTQRWmA2Nn3Bezi9xuF8yNiw=="
+    crossorigin=""></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script src="javascripts/infoParque.js"></script>
+  <script src="javascripts/review.js"></script>
+  <script src="https://unpkg.com/sweetalert@2.1.2/dist/sweetalert.min.js"></script>
+  <script src="/javascripts/common.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/graphhopper-js-api-client@0.13.0/dist/graphhopper-client.js"></script>
+</head>
+
+<body class="grid-container">
+
+  <button onclick="reservasLogin()" class="profileB" id = "iconNome"><i class="material-icons" style="font-size:45px;color:white">person</i></button>
+<section id="verNotificacoesB"></section>
+<section id="notificacoes" class='notificacoes'></section>
+<section id="reservasButton"></section>
+<section id="sairButton"></section>
+
+  <aside class="grid-aside">
+
+    <section class="grid-bar">
+
+      <section class="voltar-flex">
+        <a class="voltarB" href="/index.html">Voltar</a>
+      </section>
+      <section class="nomeParque-flex" id="nomeParque"></section>
+    </section>
+
+    <section class="grid-containerInfo">
+
+      <section class="atalhos-flex" id="atalhos"></section>
+      <section class="info-flex" id="info"></section>
+      <section class="reservar-flex">
+        <section id="date"></section>
+        <input onclick="verificarLoginReserva()" type="button" class="buttonReserva" value="FAZER RESERVA">
+      </section>
+      <section class="reviewHeader-flex">
+
+        <section class="classificação-flex"><a id="classificacao"></a>
+          <section class="rightSide-flex">
+            <a class="tituloReviews">Reviews e classificações de utilizadores</a>
+            <br><input onclick="verificarLoginReview()" type="button" class="buttonReview" value="FAZER REVIEW"></br>
+          </section>
+        </section>
+      </section>
+      <section>
+        <section class="reviews-flex" id="reviews"></section>
+      </section>
+    </section>
+  </aside>
+
+  <mapa class="grid-mapa">
+    <div class="map-flex" id="mapid"></div>
+    <script src="javascripts/mapa.js"></script>
+  </mapa>
+
+</body>
+
+</html>
